@@ -1,0 +1,71 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-create-products
+      author: big-tech
+      changes:
+        - createTable:
+            tableName: products
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: name
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: price
+                  type: NUMERIC(10,2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: image
+                  type: VARCHAR(1000)
+              - column:
+                  name: description
+                  type: VARCHAR(1000)
+
+  - changeSet:
+      id: 002-seed-products
+      author: big-tech
+      changes:
+        - insert:
+            tableName: products
+            columns:
+              - column: {name: name, value: "Laptop Pro 14"}
+              - column: {name: price, valueNumeric: 1299.00}
+              - column: {name: image, value: "https://placehold.co/600x400?text=Laptop+Pro+14"}
+              - column: {name: description, value: "14-inch laptop with 16 GB RAM and 512 GB SSD."}
+        - insert:
+            tableName: products
+            columns:
+              - column: {name: name, value: "Wireless Headphones"}
+              - column: {name: price, valueNumeric: 199.99}
+              - column: {name: image, value: "https://placehold.co/600x400?text=Headphones"}
+              - column: {name: description, value: "Over-ear headphones with active noise cancellation."}
+        - insert:
+            tableName: products
+            columns:
+              - column: {name: name, value: "Mechanical Keyboard"}
+              - column: {name: price, valueNumeric: 89.50}
+              - column: {name: image, value: "https://placehold.co/600x400?text=Keyboard"}
+              - column: {name: description, value: "Compact keyboard with hot-swappable switches."}
+        - insert:
+            tableName: products
+            columns:
+              - column: {name: name, value: "USB-C Hub"}
+              - column: {name: price, valueNumeric: 39.00}
+              - column: {name: image, value: "https://placehold.co/600x400?text=USB-C+Hub"}
+              - column: {name: description, value: "7-in-1 hub with HDMI, USB-A and SD card reader."}
+        - insert:
+            tableName: products
+            columns:
+              - column: {name: name, value: "Smart Watch"}
+              - column: {name: price, valueNumeric: 249.00}
+              - column: {name: image, value: "https://placehold.co/600x400?text=Smart+Watch"}
+              - column: {name: description, value: "Fitness tracking, heart-rate sensor and GPS."}
