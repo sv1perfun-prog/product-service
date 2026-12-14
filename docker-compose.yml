@@ -1,0 +1,40 @@
+# product-service: its own PostgreSQL database and the service itself.
+# Host ports: service 8082, database 5434.
+#
+# Every value can be overridden with an environment variable (or a .env file
+# next to the root docker-compose.yml). If a variable is not set, the local
+# development default after ":-" is used.
+
+services:
+  product-db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: ${PRODUCT_DB_NAME:-products}
+      POSTGRES_USER: ${PRODUCT_DB_USER:-products}
+      POSTGRES_PASSWORD: ${PRODUCT_DB_PASSWORD:-products}
+    ports:
+      - "${PRODUCT_DB_PORT:-5434}:5432"
+    volumes:
+      - product-db-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  product-service:
+    build: .
+    depends_on:
+      product-db:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: ${PRODUCT_SERVICE_DB_URL:-jdbc:postgresql://product-db:5432/products}
+      SPRING_DATASOURCE_USERNAME: ${PRODUCT_DB_USER:-products}
+      SPRING_DATASOURCE_PASSWORD: ${PRODUCT_DB_PASSWORD:-products}
+      USER_SERVICE_URL: ${PRODUCT_SERVICE_USER_SERVICE_URL:-http://user-service:8080}
+      APP_CORS_ALLOWED_ORIGINS: ${APP_CORS_ALLOWED_ORIGINS:-http://localhost:3000}
+    ports:
+      - "${PRODUCT_SERVICE_PORT:-8082}:8080"
+
+volumes:
+  product-db-data:
